@@ -603,13 +603,10 @@ class MarkovTrainer(object):
         grams = []
 
         for a_idx, a in enumerate(span):
-            for b_idx, b in enumerate(span):
-
-                dist = b_idx - a_idx
-                if dist == 0:
-                    continue
-
-                elif abs(dist) <= MARKOV_WINDOW_SIZE:
-                    grams.append([a, b, dist])
+            start = max(0, a_idx - MARKOV_WINDOW_SIZE)
+            stop = min(len(span), a_idx + MARKOV_WINDOW_SIZE + 1)
+            for b_idx in range(start, stop):
+                if b_idx != a_idx:
+                    grams.append([a, span[b_idx], b_idx - a_idx])
 
         return grams
